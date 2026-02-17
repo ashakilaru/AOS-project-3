@@ -1,0 +1,194 @@
+
+==============================
+ Memory Demo: FIFO 
+==============================
+[ALLOC] pid=A pages=6 (virtual)
+        page_size=4KB, frames=4
+[ALLOC] pid=B pages=6 (virtual)
+        page_size=4KB, frames=4
+[ACCESS] pid=A page=0
+        PAGE_FAULT -> A:P0
+        LOAD -> A:P0 into frame=0
+FRAMES: ['A:P0', None, None, None]
+[ACCESS] pid=A page=1
+        PAGE_FAULT -> A:P1
+        LOAD -> A:P1 into frame=1
+FRAMES: ['A:P0', 'A:P1', None, None]
+[ACCESS] pid=B page=0
+        PAGE_FAULT -> B:P0
+        LOAD -> B:P0 into frame=2
+FRAMES: ['A:P0', 'A:P1', 'B:P0', None]
+[ACCESS] pid=B page=1
+        PAGE_FAULT -> B:P1
+        LOAD -> B:P1 into frame=3
+FRAMES: ['A:P0', 'A:P1', 'B:P0', 'B:P1']
+[ACCESS] pid=A page=2
+        PAGE_FAULT -> A:P2
+        EVICT -> victim=A:P0 from frame=0
+        LOAD -> A:P2 into frame=0
+FRAMES: ['A:P2', 'A:P1', 'B:P0', 'B:P1']
+[ACCESS] pid=A page=0
+        PAGE_FAULT -> A:P0
+        EVICT -> victim=A:P1 from frame=1
+        LOAD -> A:P0 into frame=1
+FRAMES: ['A:P2', 'A:P0', 'B:P0', 'B:P1']
+[ACCESS] pid=B page=2
+        PAGE_FAULT -> B:P2
+        EVICT -> victim=B:P0 from frame=2
+        LOAD -> B:P2 into frame=2
+FRAMES: ['A:P2', 'A:P0', 'B:P2', 'B:P1']
+[ACCESS] pid=B page=0
+        PAGE_FAULT -> B:P0
+        EVICT -> victim=B:P1 from frame=3
+        LOAD -> B:P0 into frame=3
+FRAMES: ['A:P2', 'A:P0', 'B:P2', 'B:P0']
+[ACCESS] pid=A page=3
+        PAGE_FAULT -> A:P3
+        EVICT -> victim=A:P2 from frame=0
+        LOAD -> A:P3 into frame=0
+FRAMES: ['A:P3', 'A:P0', 'B:P2', 'B:P0']
+[ACCESS] pid=A page=1
+        PAGE_FAULT -> A:P1
+        EVICT -> victim=A:P0 from frame=1
+        LOAD -> A:P1 into frame=1
+FRAMES: ['A:P3', 'A:P1', 'B:P2', 'B:P0']
+
+[MEMORY USAGE]
+A uses 8KB in frames
+B uses 8KB in frames
+
+=== MEMORY SUMMARY ===
+Total page faults: 10
+Total evictions:   6
+pid=A pages_in_mem=2 mem_used=8KB
+pid=B pages_in_mem=2 mem_used=8KB
+[DEALLOC] pid=A removing pages from memory
+FRAMES: [None, None, 'B:P2', 'B:P0']
+[DEALLOC] pid=B removing pages from memory
+FRAMES: [None, None, None, None]
+
+==============================
+ Memory Demo: LRU 
+==============================
+[ALLOC] pid=A pages=6 (virtual)
+        page_size=4KB, frames=4
+[ALLOC] pid=B pages=6 (virtual)
+        page_size=4KB, frames=4
+[ACCESS] pid=A page=0
+        PAGE_FAULT -> A:P0
+        LOAD -> A:P0 into frame=0
+FRAMES: ['A:P0', None, None, None]
+[ACCESS] pid=A page=1
+        PAGE_FAULT -> A:P1
+        LOAD -> A:P1 into frame=1
+FRAMES: ['A:P0', 'A:P1', None, None]
+[ACCESS] pid=B page=0
+        PAGE_FAULT -> B:P0
+        LOAD -> B:P0 into frame=2
+FRAMES: ['A:P0', 'A:P1', 'B:P0', None]
+[ACCESS] pid=B page=1
+        PAGE_FAULT -> B:P1
+        LOAD -> B:P1 into frame=3
+FRAMES: ['A:P0', 'A:P1', 'B:P0', 'B:P1']
+[ACCESS] pid=A page=2
+        PAGE_FAULT -> A:P2
+        EVICT -> victim=A:P0 from frame=0
+        LOAD -> A:P2 into frame=0
+FRAMES: ['A:P2', 'A:P1', 'B:P0', 'B:P1']
+[ACCESS] pid=A page=0
+        PAGE_FAULT -> A:P0
+        EVICT -> victim=A:P1 from frame=1
+        LOAD -> A:P0 into frame=1
+FRAMES: ['A:P2', 'A:P0', 'B:P0', 'B:P1']
+[ACCESS] pid=B page=2
+        PAGE_FAULT -> B:P2
+        EVICT -> victim=B:P0 from frame=2
+        LOAD -> B:P2 into frame=2
+FRAMES: ['A:P2', 'A:P0', 'B:P2', 'B:P1']
+[ACCESS] pid=B page=0
+        PAGE_FAULT -> B:P0
+        EVICT -> victim=B:P1 from frame=3
+        LOAD -> B:P0 into frame=3
+FRAMES: ['A:P2', 'A:P0', 'B:P2', 'B:P0']
+[ACCESS] pid=A page=3
+        PAGE_FAULT -> A:P3
+        EVICT -> victim=A:P2 from frame=0
+        LOAD -> A:P3 into frame=0
+FRAMES: ['A:P3', 'A:P0', 'B:P2', 'B:P0']
+[ACCESS] pid=A page=1
+        PAGE_FAULT -> A:P1
+        EVICT -> victim=A:P0 from frame=1
+        LOAD -> A:P1 into frame=1
+FRAMES: ['A:P3', 'A:P1', 'B:P2', 'B:P0']
+
+[MEMORY USAGE]
+A uses 8KB in frames
+B uses 8KB in frames
+
+=== MEMORY SUMMARY ===
+Total page faults: 10
+Total evictions:   6
+pid=A pages_in_mem=2 mem_used=8KB
+pid=B pages_in_mem=2 mem_used=8KB
+[DEALLOC] pid=A removing pages from memory
+FRAMES: [None, None, 'B:P2', 'B:P0']
+[DEALLOC] pid=B removing pages from memory
+FRAMES: [None, None, None, None]
+
+==============================
+ Producer-Consumer Demo (Sync) 
+==============================
+[PRODUCE] P1 -> item-1 | buffer_size=1
+[PRODUCE] P2 -> item-100 | buffer_size=2
+[CONSUME]  C1 <- item-1 | buffer_size=1
+[CONSUME]  C2 <- item-100 | buffer_size=0
+[PRODUCE] P1 -> item-2 | buffer_size=1
+[PRODUCE] P2 -> item-101 | buffer_size=2
+[CONSUME]  C2 <- item-2 | buffer_size=1
+[CONSUME]  C1 <- item-101 | buffer_size=0
+[PRODUCE] P2 -> item-102 | buffer_size=1
+[PRODUCE] P1 -> item-3 | buffer_size=2
+[PRODUCE] P2 -> item-103 | buffer_size=3
+[PRODUCE] P1 -> item-4 | buffer_size=4
+[CONSUME]  C1 <- item-102 | buffer_size=3
+[CONSUME]  C2 <- item-3 | buffer_size=2
+[PRODUCE] P1 -> item-5 | buffer_size=3
+[PRODUCE] P2 -> item-104 | buffer_size=4
+[PRODUCE] P1 -> item-6 | buffer_size=5
+[CONSUME]  C1 <- item-103 | buffer_size=4
+[PRODUCE] P2 -> item-105 | buffer_size=5
+[CONSUME]  C2 <- item-4 | buffer_size=4
+[PRODUCE] P1 -> item-7 | buffer_size=5
+[CONSUME]  C1 <- item-5 | buffer_size=4
+[PRODUCE] P2 -> item-106 | buffer_size=5
+[CONSUME]  C2 <- item-104 | buffer_size=4
+[PRODUCE] P1 -> item-8 | buffer_size=5
+[CONSUME]  C1 <- item-6 | buffer_size=4
+[PRODUCE] P2 -> item-107 | buffer_size=5
+[CONSUME]  C2 <- item-105 | buffer_size=4
+[PRODUCE] P1 -> item-9 | buffer_size=5
+[CONSUME]  C2 <- item-7 | buffer_size=4
+[PRODUCE] P2 -> item-108 | buffer_size=5
+[CONSUME]  C1 <- item-106 | buffer_size=4
+[PRODUCE] P1 -> item-10 | buffer_size=5
+[CONSUME]  C1 <- item-8 | buffer_size=4
+[CONSUME]  C2 <- item-107 | buffer_size=3
+[PRODUCE] P1 -> item-11 | buffer_size=4
+[PRODUCE] P2 -> item-109 | buffer_size=5
+[CONSUME]  C1 <- item-9 | buffer_size=4
+[PRODUCE] P1 -> item-12 | buffer_size=5
+[CONSUME]  C2 <- item-108 | buffer_size=4
+[PRODUCE] P2 -> item-110 | buffer_size=5
+[CONSUME]  C1 <- item-10 | buffer_size=4
+[PRODUCE] P1 -> item-13 | buffer_size=5
+[CONSUME]  C2 <- item-11 | buffer_size=4
+[PRODUCE] P2 -> item-111 | buffer_size=5
+[CONSUME]  C2 <- item-109 | buffer_size=4
+[PRODUCE] P2 -> item-112 | buffer_size=5
+[CONSUME]  C1 <- item-12 | buffer_size=4
+[PRODUCE] P1 -> item-14 | buffer_size=5
+[CONSUME]  C2 <- item-110 | buffer_size=4
+[PRODUCE] P2 -> item-113 | buffer_size=5
+[CONSUME]  C1 <- item-13 | buffer_size=4
+[PRODUCE] P1 -> item-15 | buffer_size=5
+[DONE] Producer-Consumer demo finished cleanly (no race conditions).
